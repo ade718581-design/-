@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' file:;style-src 'self' file: 'unsafe-inline'">
+<title>My Journal</title>
+<link rel="stylesheet" href="style.css"></head><body>
+
+<div id="gate"><div class="card">
+<h1 id="gTitle"></h1><p id="gText"></p>
+<div id="types" class="bar" style="justify-content:center"><button data-t="pattern">Pattern</button><button data-t="pin">PIN</button><button data-t="word">Password</button></div>
+<form id="form" autocomplete="off">
+<div id="pad"><svg viewBox="0 0 240 240"><polyline id="line" fill="none" stroke="#3b7fb5" stroke-width="6" opacity=".6"/></svg></div>
+<input id="secret" type="password" autocomplete="new-password" aria-label="Lock">
+<div class="bar" style="justify-content:center"><button class="main" id="go">Continue</button><button type="button" id="clear">Clear</button><button type="button" id="cancel">Cancel</button></div>
+</form>
+<p id="err" role="alert" style="color:#8a2b45"></p>
+<label class="file" id="gImport">Restore a backup<input type="file" accept=".json" hidden></label>
+</div></div>
+
+<div id="app" hidden>
+<nav><h2>My Journal</h2>
+<button data-v="home">My Journal</button><button data-v="new">New Entry</button><button data-v="list">Previous Entries</button><button data-v="cal">Calendar</button><button data-v="find">Search</button><button data-v="set">Settings</button><button id="lock">Lock Journal</button>
+</nav>
+<main>
+<section id="home"><h1 id="hello"></h1><p id="today"></p><div class="bar"><button class="main" data-v="new">Write a new entry</button></div><h2>Recent pages</h2><div id="recent"></div></section>
+<section id="edit"><div class="page"><input id="title" placeholder="Title this page" spellcheck="false" autocomplete="off" aria-label="Title"><small id="stamp"></small><textarea id="body" placeholder="Dear journal…" spellcheck="false" aria-label="Entry"></textarea></div>
+<div class="bar"><button class="main" id="save">Save</button><button id="del">Delete entry</button><span id="status" role="status"></span></div></section>
+<section id="list"><h1 id="listTitle"></h1><input id="search" placeholder="Search titles and words" autocomplete="off"><div id="results"></div></section>
+<section id="cal"><div class="bar"><button id="prev">Earlier</button><h2 id="month" style="margin:0;flex:1;text-align:center"></h2><button id="next">Later</button></div><div id="grid"></div><div id="dayList"></div></section>
+<section id="set"><h1>Settings</h1><p>Entries are encrypted and kept in this browser on this computer. Back up regularly: clearing browser data erases them.</p>
+<div class="bar"><button class="main" id="export">Download backup</button><label class="file">Restore a backup<input type="file" accept=".json" hidden></label><button id="change">Change Password</button></div>
+<p>A backup opens with the lock you had when you downloaded it. The journal locks itself after 10 idle minutes. A forgotten lock cannot be recovered.</p></section>
+</main></div>
+
+<script src="script.js"></script></body></html>
